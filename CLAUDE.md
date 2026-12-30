@@ -1,43 +1,23 @@
 # CLAUDE.md
 
 ## Project Overview
-# 一句話說明這個專案是什麼、做什麼用
-- Project: 
-- Purpose: 
-- Owner: 
+- Project: DOCX-to-XML-to-MD
+- Purpose: 把 `.docx` / `.pptx` 轉成 Markdown，並匯出圖片
 
 ## Tech Stack
-# 列出語言、框架、主要相依套件版本
-- Language: 
-- Framework: 
-- Key dependencies: 
-- Python/runtime version: 
+- Language: Python 3.10+
+- Key dependencies: 執行時只用標準函式庫；開發使用 `pytest`
 
 ## Directory Structure
-# 描述關鍵目錄的用途，尤其在 monorepo 裡特別重要
-src/        - 
-tests/      - 
-docs/       - 
-config/     - 
+- `src/main.py`: 全部轉換邏輯與命令列入口
+- `tests/`: `pytest` 測試；`tests/fixtures/` 是測試用 Office 檔案
+- `docs/`: 架構說明
+- `python/`、`PyTest/`: 建立環境與執行測試的腳本
 
 ## Build & Run Commands
-# 所有 Claude 可能需要執行的指令，這是 CLAUDE.md 最核心的部分
-- Build:      
-- Run:        
-- Test:       
-- Lint/Check: 
-- Other:      
-
-## Environment & Setup Notes
-# 特殊的環境需求、已知的坑、只有這個專案才有的行為
-# 例如：需要特定 pyenv 版本、某個 env var 必須存在、某個 warning 可以忽略
-
-## Workflow Rules
-# 只寫這個專案特有的規則，通用規範不要放這裡
-# 例如：branch naming、commit 格式、PR 前要跑什麼
-- Branch naming: 
-- Commit format: 
-- Before commit: 
+- Setup: `bash python/Linux_venv.sh`
+- Run: `python src/main.py FILE... [-o DIR]`
+- Test: `bash PyTest/Linux.sh`
 
 ## MCP / External Tools
 # 你用了哪些 MCP，Claude 需要知道什麼時候該用哪個
@@ -64,11 +44,7 @@ config/     -
   - 不可因懶而省略：信任邊界的輸入驗證、避免資料遺失的錯誤處理、安全措施、無障礙基本要求、使用者明確要求的功能。非平凡邏輯要留一個可執行的最小檢查（assert 的 demo() 或一個 test_*.py）。
 
 ## Reference Docs
-# 指向 docs/ 資料夾，讓 Claude 自行判斷是否需要讀
-# 優先用指標，不要把內容直接複製貼進來
-- docs/architecture.md    - system design and component relationships
-- docs/api.md             - internal API contracts
-- docs/conventions.md     - project-specific code patterns
+- `docs/architecture.md`: XML 位置、主要元件與轉換規則
 
 # AI 行為準則
 ## 核心要求
